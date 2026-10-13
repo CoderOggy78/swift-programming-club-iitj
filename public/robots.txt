@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://swift-coding-club-iitj.github.io/sitemap.xml

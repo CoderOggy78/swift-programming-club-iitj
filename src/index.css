@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --primary: #F05138;
+    --accent: #FF8A35;
+    --bg-main: #FFFFFF;
+    --bg-secondary: #F7F7F8;
+    --text-primary: #141414;
+    --text-secondary: #666666;
+    --border-subtle: #E5E5E8;
+  }
+
+  .dark {
+    --primary: #F05138;
+    --accent: #FF8A35;
+    --bg-main: #09090B;
+    --bg-secondary: #141416;
+    --text-primary: #F5F5F7;
+    --text-secondary: #8E8E93;
+    --border-subtle: #242426;
+  }
+
+  * {
+    border-color: var(--border-subtle);
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  code, pre, .font-mono {
+    font-family: "SF Mono", "Geist Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+  }
+}
