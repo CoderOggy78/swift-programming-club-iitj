@@ -34,7 +34,7 @@ export const EVENT_CATEGORIES: EventCategory[] = [
 ]
 
 /**
- * Swift Coding Club — IIT Jodhpur Events Schedule
+ * Swift Developer Group — IIT Jodhpur Events Schedule
  * 
  * In accordance with official guidelines, no mock or invented events are published.
  * When real campus sessions are scheduled, coordinators add entries here.

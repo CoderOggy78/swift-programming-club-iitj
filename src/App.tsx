@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { HashRouter, Routes, Route, useLocation } from 'react-router-dom'
+import Lenis from 'lenis'
 import { ThemeProvider } from '@/hooks/useTheme'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
@@ -17,18 +18,53 @@ import { TeamPage } from '@/pages/TeamPage'
 import { ContactPage } from '@/pages/ContactPage'
 import { EmptyState } from '@/components/EmptyState'
 
-// Helper component that automatically scrolls to top on navigation change
-function ScrollToTopOnRoute() {
+function ScrollManager() {
   const { pathname, hash } = useLocation()
+  const lenisRef = useRef<Lenis | null>(null)
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion) return
+
+    const lenis = new Lenis({
+      lerp: 0.085,
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+    })
+    lenisRef.current = lenis
+
+    let rafId = 0
+    function raf(time: number) {
+      lenis.raf(time)
+      rafId = requestAnimationFrame(raf)
+    }
+    rafId = requestAnimationFrame(raf)
+
+    return () => {
+      cancelAnimationFrame(rafId)
+      lenis.destroy()
+      lenisRef.current = null
+    }
+  }, [])
 
   useEffect(() => {
     if (!hash) {
-      window.scrollTo(0, 0)
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true })
+      } else {
+        window.scrollTo(0, 0)
+      }
     } else {
       const id = hash.replace('#', '')
       const el = document.getElementById(id)
       if (el) {
-        setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 100)
+        setTimeout(() => {
+          if (lenisRef.current) {
+            lenisRef.current.scrollTo(el, { offset: -72 })
+          } else {
+            el.scrollIntoView({ behavior: 'smooth' })
+          }
+        }, 80)
       }
     }
   }, [pathname, hash])
@@ -40,43 +76,42 @@ export function App() {
   return (
     <ThemeProvider>
       <HashRouter>
-      <ScrollToTopOnRoute />
-      <div className="min-h-screen flex flex-col bg-white dark:bg-[#09090b] text-[#141414] dark:text-[#f4f4f5] transition-colors duration-200">
-        <Navbar />
-        <main className="flex-1">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/learn" element={<LearnPage />} />
-            <Route path="/resources" element={<ResourcesPage />} />
-            <Route path="/notes" element={<NotesPage />} />
-            <Route path="/lectures" element={<LecturesPage />} />
-            <Route path="/certifications" element={<CertificationsPage />} />
-            <Route path="/events" element={<EventsPage />} />
-            <Route path="/projects" element={<ProjectsPage />} />
-            <Route path="/team" element={<TeamPage />} />
-            <Route path="/contact" element={<ContactPage />} />
+        <ScrollManager />
+        <div className="min-h-screen flex flex-col bg-white dark:bg-black text-black dark:text-white transition-colors duration-200">
+          <Navbar />
+          <main className="flex-1">
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/learn" element={<LearnPage />} />
+              <Route path="/resources" element={<ResourcesPage />} />
+              <Route path="/notes" element={<NotesPage />} />
+              <Route path="/lectures" element={<LecturesPage />} />
+              <Route path="/certifications" element={<CertificationsPage />} />
+              <Route path="/events" element={<EventsPage />} />
+              <Route path="/projects" element={<ProjectsPage />} />
+              <Route path="/team" element={<TeamPage />} />
+              <Route path="/contact" element={<ContactPage />} />
 
-            {/* 404 Catch-All Page */}
-            <Route
-              path="*"
-              element={
-                <div className="py-24 px-4 text-center">
-                  <EmptyState
-                    title="404 — Page Not Found"
-                    description="The page or chapter you are looking for does not exist or has been relocated."
-                    actionLabel="Return to Home"
-                    actionHref="/"
-                  />
-                </div>
-              }
-            />
-          </Routes>
-        </main>
-        <Footer />
-        <BackToTop />
-      </div>
-    </HashRouter>
+              <Route
+                path="*"
+                element={
+                  <div className="py-24 px-4 text-center">
+                    <EmptyState
+                      title="404 — Page not found"
+                      description="The page or chapter you are looking for does not exist or has been relocated."
+                      actionLabel="Return to home"
+                      actionHref="/"
+                    />
+                  </div>
+                }
+              />
+            </Routes>
+          </main>
+          <Footer />
+          <BackToTop />
+        </div>
+      </HashRouter>
     </ThemeProvider>
   )
 }

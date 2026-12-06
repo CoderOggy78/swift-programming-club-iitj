@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://swift-coding-club-iitj.github.io/sitemap.xml
+Sitemap: https://swift-programming-club-iitj.vercel.app/sitemap.xml

@@ -2,6 +2,9 @@ import React, { createContext, useContext, useEffect, useState } from 'react'
 
 export type Theme = 'light' | 'dark'
 
+const THEME_STORAGE_KEY = 'sdg_theme'
+const LEGACY_THEME_STORAGE_KEY = 'scc_theme'
+
 interface ThemeContextType {
   theme: Theme
   setTheme: (theme: Theme) => void
@@ -14,7 +17,8 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setTheme] = useState<Theme>(() => {
     if (typeof window === 'undefined') return 'light'
-    const stored = localStorage.getItem('scc_theme') as Theme | null
+    const stored = (localStorage.getItem(THEME_STORAGE_KEY) ||
+      localStorage.getItem(LEGACY_THEME_STORAGE_KEY)) as Theme | null
     if (stored === 'light' || stored === 'dark') return stored
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
   })
@@ -27,8 +31,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       root.classList.remove('dark')
     }
     try {
-      localStorage.setItem('scc_theme', theme)
-    } catch (e) {}
+      localStorage.setItem(THEME_STORAGE_KEY, theme)
+    } catch {}
   }, [theme])
 
   const toggleTheme = () => {
@@ -41,8 +45,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         root.classList.remove('dark')
       }
       try {
-        localStorage.setItem('scc_theme', next)
-      } catch (e) {}
+        localStorage.setItem(THEME_STORAGE_KEY, next)
+      } catch {}
       return next
     })
   }
@@ -55,8 +59,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       root.classList.remove('dark')
     }
     try {
-      localStorage.setItem('scc_theme', newTheme)
-    } catch (e) {}
+      localStorage.setItem(THEME_STORAGE_KEY, newTheme)
+    } catch {}
     setTheme(newTheme)
   }
 
@@ -70,8 +74,9 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 export function useTheme() {
   const context = useContext(ThemeContext)
   if (!context) {
-    // Fallback if used outside provider
-    const stored = (typeof window !== 'undefined' ? localStorage.getItem('scc_theme') : null) as Theme | null
+    const stored = (typeof window !== 'undefined'
+      ? localStorage.getItem(THEME_STORAGE_KEY) || localStorage.getItem(LEGACY_THEME_STORAGE_KEY)
+      : null) as Theme | null
     const isDark = stored === 'dark'
     return {
       theme: (stored || 'light') as Theme,
@@ -81,7 +86,7 @@ export function useTheme() {
         const next = root.classList.contains('dark') ? 'light' : 'dark'
         if (next === 'dark') root.classList.add('dark')
         else root.classList.remove('dark')
-        localStorage.setItem('scc_theme', next)
+        localStorage.setItem(THEME_STORAGE_KEY, next)
       },
       isDark,
     }

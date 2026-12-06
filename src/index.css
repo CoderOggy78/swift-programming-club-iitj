@@ -4,23 +4,27 @@
 
 @layer base {
   :root {
-    --primary: #F05138;
-    --accent: #FF8A35;
+    --primary: #000000;
+    --accent: #F05138;
     --bg-main: #FFFFFF;
-    --bg-secondary: #F7F7F8;
-    --text-primary: #141414;
-    --text-secondary: #666666;
-    --border-subtle: #E5E5E8;
+    --bg-subtle: #F7F7F7;
+    --bg-surface: #F0F0F0;
+    --text-primary: #000000;
+    --text-secondary: #333333;
+    --text-muted: #777777;
+    --border-subtle: #D9D9D9;
   }
 
   .dark {
-    --primary: #F05138;
-    --accent: #FF8A35;
-    --bg-main: #09090B;
-    --bg-secondary: #141416;
-    --text-primary: #F5F5F7;
-    --text-secondary: #8E8E93;
-    --border-subtle: #242426;
+    --primary: #FFFFFF;
+    --accent: #F05138;
+    --bg-main: #000000;
+    --bg-subtle: #0D0D0D;
+    --bg-surface: #161616;
+    --text-primary: #FFFFFF;
+    --text-secondary: #D4D4D4;
+    --text-muted: #888888;
+    --border-subtle: #262626;
   }
 
   * {
@@ -35,6 +39,23 @@
     color-scheme: dark;
   }
 
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
   body {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
     background-color: var(--bg-main);
@@ -42,9 +63,52 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+    font-variant-numeric: tabular-nums;
   }
 
   code, pre, .font-mono {
-    font-family: "SF Mono", "Geist Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+    font-family: "SFMono-Regular", "SF Mono", "Menlo", "Monaco", Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Sentence-case section eyebrow per unslop typography rules */
+.section-eyebrow {
+  font-family: "SFMono-Regular", "SF Mono", "Menlo", "Monaco", Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.mono-nav-link {
+  position: relative;
+}
+
+.mono-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mono-nav-link:hover::after,
+.mono-nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

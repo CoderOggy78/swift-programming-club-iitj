@@ -30,7 +30,7 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
 ]
 
 /**
- * Curated Project Ideas for Builders at Swift Coding Club IIT Jodhpur
+ * Curated Project Ideas for Builders at Swift Developer Group IIT Jodhpur
  * Designed for campus hacks, learning sprints, and the Swift Student Challenge.
  */
 export const PROJECT_IDEAS: ProjectIdea[] = [

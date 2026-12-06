@@ -29,7 +29,7 @@ export const CertificationsPage: React.FC = () => {
             Important Note Regarding Program Credentials
           </p>
           <p className="leading-relaxed">
-            Swift Coding Club at IIT Jodhpur is a student-run learning society and <strong>does not independently issue certifications</strong> or academic degrees. All programs and credentials detailed on this page are organized, evaluated, or awarded directly by their official respective authorities (such as Apple Inc., Certiport / Pearson VUE, or partner academic academies).
+            Swift Developer Group at IIT Jodhpur is a student-run developer community and <strong>does not independently issue certifications</strong> or academic degrees. All programs and credentials detailed on this page are organized, evaluated, or awarded directly by their official respective authorities (such as Apple Inc., Certiport / Pearson VUE, or partner academic academies).
           </p>
         </div>
       </div>

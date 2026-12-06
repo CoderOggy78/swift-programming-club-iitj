@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react'
 
-const PROGRESS_STORAGE_KEY = 'scc_learning_progress'
+const PROGRESS_STORAGE_KEY = 'sdg_learning_progress'
+const LEGACY_PROGRESS_KEY = 'scc_learning_progress'
 
 export function useProgress() {
   const [completedModules, setCompletedModules] = useState<string[]>(() => {
     if (typeof window === 'undefined') return []
     try {
-      const stored = localStorage.getItem(PROGRESS_STORAGE_KEY)
+      const stored =
+        localStorage.getItem(PROGRESS_STORAGE_KEY) || localStorage.getItem(LEGACY_PROGRESS_KEY)
       return stored ? JSON.parse(stored) : []
     } catch {
       return []

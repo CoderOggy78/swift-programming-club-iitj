@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react'
 
-const BOOKMARKS_STORAGE_KEY = 'scc_resource_bookmarks'
+const BOOKMARKS_STORAGE_KEY = 'sdg_resource_bookmarks'
+const LEGACY_BOOKMARKS_KEY = 'scc_resource_bookmarks'
 
 export function useBookmarks() {
   const [bookmarks, setBookmarks] = useState<string[]>(() => {
     if (typeof window === 'undefined') return []
     try {
-      const stored = localStorage.getItem(BOOKMARKS_STORAGE_KEY)
+      const stored =
+        localStorage.getItem(BOOKMARKS_STORAGE_KEY) || localStorage.getItem(LEGACY_BOOKMARKS_KEY)
       return stored ? JSON.parse(stored) : []
     } catch {
       return []
@@ -22,7 +24,7 @@ export function useBookmarks() {
   }, [bookmarks])
 
   const toggleBookmark = (id: string) => {
-    setBookmarks(prev => 
+    setBookmarks(prev =>
       prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]
     )
   }

@@ -1,57 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://swift-coding-club-iitj.github.io/</loc>
+    <loc>https://swift-programming-club-iitj.vercel.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://swift-coding-club-iitj.github.io/#/about</loc>
+    <loc>https://swift-programming-club-iitj.vercel.app/#/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://swift-coding-club-iitj.github.io/#/learn</loc>
+    <loc>https://swift-programming-club-iitj.vercel.app/#/learn</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://swift-coding-club-iitj.github.io/#/resources</loc>
+    <loc>https://swift-programming-club-iitj.vercel.app/#/resources</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://swift-coding-club-iitj.github.io/#/notes</loc>
+    <loc>https://swift-programming-club-iitj.vercel.app/#/notes</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://swift-coding-club-iitj.github.io/#/lectures</loc>
+    <loc>https://swift-programming-club-iitj.vercel.app/#/lectures</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://swift-coding-club-iitj.github.io/#/certifications</loc>
+    <loc>https://swift-programming-club-iitj.vercel.app/#/certifications</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://swift-coding-club-iitj.github.io/#/events</loc>
+    <loc>https://swift-programming-club-iitj.vercel.app/#/events</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://swift-coding-club-iitj.github.io/#/projects</loc>
+    <loc>https://swift-programming-club-iitj.vercel.app/#/projects</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://swift-coding-club-iitj.github.io/#/team</loc>
+    <loc>https://swift-programming-club-iitj.vercel.app/#/team</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://swift-coding-club-iitj.github.io/#/contact</loc>
+    <loc>https://swift-programming-club-iitj.vercel.app/#/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

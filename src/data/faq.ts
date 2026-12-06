@@ -7,7 +7,7 @@ export interface FAQItem {
 export const FAQ_DATA: FAQItem[] = [
   {
     category: 'General',
-    question: 'Who can join the Swift Coding Club at IIT Jodhpur?',
+    question: 'Who can join the Swift Developer Group at IIT Jodhpur?',
     answer: 'Any enrolled student at IIT Jodhpur (B.Tech, B.Des, M.Tech, M.Sc, PhD across any discipline) with a passion for software craft, app design, or systems programming is welcome. Prior coding experience is helpful but not mandatory—our fundamentals track begins with first principles.',
   },
   {
@@ -18,7 +18,7 @@ export const FAQ_DATA: FAQItem[] = [
   {
     category: 'Participation',
     question: 'Are there any membership fees or registration dues?',
-    answer: 'Never. The Swift Coding Club is a 100% student-run, non-profit university initiative dedicated to open knowledge sharing, peer mentorship, and collaborative engineering.',
+    answer: 'Never. Swift Developer Group (SDG IITJ) is a 100% student-run, non-profit university community dedicated to open knowledge sharing, peer mentorship, and collaborative engineering.',
   },
   {
     category: 'Participation',

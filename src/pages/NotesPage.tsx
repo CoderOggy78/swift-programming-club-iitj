@@ -208,7 +208,7 @@ export const NotesPage: React.FC = () => {
             </h1>
 
             <p className="text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
-              Synthesized, original reference guides covering language semantics, SwiftUI architectures, and modern concurrency. Authored and reviewed by Swift Coding Club IIT Jodhpur coordinators.
+              Synthesized, original reference guides covering language semantics, SwiftUI architectures, and modern concurrency. Authored and reviewed by Swift Developer Group IIT Jodhpur coordinators.
             </p>
           </div>
 

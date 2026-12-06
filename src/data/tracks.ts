@@ -51,11 +51,11 @@ export const LEARNING_TRACKS: LearningTrack[] = [
         officialDocsUrl: 'https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/',
         codeSnippet: {
           filename: 'Basics.swift',
-          code: `let clubName: String = "Swift Coding Club IIT Jodhpur"
+          code: `let groupName: String = "Swift Developer Group IIT Jodhpur"
 var activeMembers: Int = 42
 
 // Swift encourages immutability:
-let welcomeMessage = "Welcome to \\(clubName)!"
+let welcomeMessage = "Welcome to \\(groupName)!"
 print(welcomeMessage)`
         }
       },
@@ -176,7 +176,7 @@ struct WelcomeCard: View {
                 .font(.system(size: 36, weight: .bold))
                 .foregroundStyle(.orange)
             
-            Text("Swift Coding Club")
+            Text("Swift Developer Group")
                 .font(.headline)
             
             Text("IIT Jodhpur Chapter")

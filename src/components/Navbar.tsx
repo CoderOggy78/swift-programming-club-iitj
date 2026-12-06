@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Search, Menu, X, ArrowRight, ExternalLink } from 'lucide-react'
+import { Search, Menu, X, ArrowRight } from 'lucide-react'
 import { ThemeToggle } from './ThemeToggle'
 import { CommandPalette } from './CommandPalette'
-import { HEADER_NAV_ITEMS, MAIN_NAV_ITEMS, CLUB_INFO } from '@/data/navigation'
+import { BrandLogo } from './BrandLogo'
+import { HEADER_NAV_ITEMS, MAIN_NAV_ITEMS } from '@/data/navigation'
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -11,10 +12,9 @@ export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
 
-  // Listen for Cmd+K / Ctrl+K
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
         setCommandPaletteOpen(prev => !prev)
       }
@@ -23,16 +23,12 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [])
 
-  // Detect scroll for border shadow
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
-    }
-    window.addEventListener('scroll', handleScroll)
+    const handleScroll = () => setScrolled(window.scrollY > 12)
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Close mobile drawer on route change
   useEffect(() => {
     setMobileMenuOpen(false)
   }, [location.pathname])
@@ -40,50 +36,46 @@ export const Navbar: React.FC = () => {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full transition-all duration-200 ${
+        className={`sticky top-0 z-40 w-full transition-colors duration-200 border-b ${
           scrolled
-            ? 'bg-white/85 dark:bg-[#09090b]/85 backdrop-blur-md border-b border-neutral-200/80 dark:border-neutral-800 shadow-xs'
-            : 'bg-white/60 dark:bg-[#09090b]/60 backdrop-blur-sm border-b border-neutral-200/40 dark:border-neutral-800/40'
+            ? 'bg-white/92 dark:bg-black/92 backdrop-blur-md border-[#D9D9D9] dark:border-[#262626]'
+            : 'bg-white/80 dark:bg-black/80 backdrop-blur-sm border-[#D9D9D9]/70 dark:border-[#262626]/70'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          {/* Left: Official Club Brand Mark */}
+          {/* Left: Approved Swift Bird + SWIFT DEVELOPER GROUP */}
           <Link
             to="/"
-            className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F05138] rounded-lg"
+            className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F05138] rounded-md py-1"
           >
-            {/* Authentic Club Logo Icon */}
-            <div className="relative w-9 h-9 rounded-xl overflow-hidden shadow-xs border border-neutral-200/80 dark:border-neutral-700/80 group-hover:scale-105 transition-transform duration-200 bg-white">
-              <img
-                src="./swift-club-logo.png"
-                alt="Swift Coding Club IIT Jodhpur"
-                className="w-full h-full object-cover"
-              />
-            </div>
-
-            {/* Typography Branded Heading */}
-            <div className="flex flex-col">
-              <span className="font-mono text-xs sm:text-sm font-bold tracking-tight text-neutral-900 dark:text-white flex items-center gap-1 group-hover:text-[#F05138] transition-colors">
-                <span>{`{ Swift Coding Club }`}</span>
+            <BrandLogo size="md" />
+            <div className="flex flex-col leading-none">
+              <span className="font-mono text-xs sm:text-[13px] font-semibold text-black dark:text-white">
+                Swift Developer Group
               </span>
-              <span className="text-[10px] font-sans text-neutral-500 dark:text-neutral-400 tracking-wide uppercase font-medium">
+              <span className="font-mono text-[11px] text-[#777777] dark:text-[#888888] mt-1">
                 IIT Jodhpur
               </span>
             </div>
           </Link>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-1.5" aria-label="Main Navigation">
+          {/* Center/Right: Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-6" aria-label="Main Navigation">
             {HEADER_NAV_ITEMS.map(item => {
-              const isActive = location.pathname === item.href
+              const isActive =
+                item.href === '/'
+                  ? location.pathname === '/'
+                  : location.pathname === item.href ||
+                    (item.href === '/team' && location.pathname === '/projects')
               return (
                 <Link
                   key={item.href}
                   to={item.href}
-                  className={`px-3 py-1.5 text-xs lg:text-[13px] font-medium rounded-full transition-all duration-150 ${
+                  data-active={isActive}
+                  className={`mono-nav-link font-mono text-xs tracking-wide py-1 transition-colors ${
                     isActive
-                      ? 'text-[#F05138] bg-orange-500/10 font-semibold'
-                      : 'text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100/80 dark:hover:bg-neutral-800/80'
+                      ? 'text-black dark:text-white font-semibold'
+                      : 'text-[#777777] dark:text-[#888888] hover:text-black dark:hover:text-white'
                   }`}
                 >
                   {item.title}
@@ -92,40 +84,37 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
-          {/* Right Controls: Command Palette Search, Theme Toggle, CTA */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* Quick Search Button */}
+          {/* Right Controls */}
+          <div className="flex items-center gap-2 sm:gap-2.5">
             <button
               type="button"
               onClick={() => setCommandPaletteOpen(true)}
-              aria-label="Search site (Press Command K)"
-              className="flex items-center gap-2 px-2.5 py-1.5 text-xs font-mono text-neutral-500 dark:text-neutral-400 bg-neutral-100/80 dark:bg-neutral-800/80 hover:bg-neutral-200/80 dark:hover:bg-neutral-700/80 rounded-lg border border-neutral-200/60 dark:border-neutral-700/60 transition-colors cursor-pointer"
+              aria-label="Search site (Command K)"
+              className="flex items-center gap-2 px-2.5 py-1.5 text-xs font-mono text-[#777777] dark:text-[#888888] bg-[#F7F7F7] dark:bg-[#111111] hover:text-black dark:hover:text-white rounded-md border border-[#D9D9D9] dark:border-[#262626] transition-colors cursor-pointer"
             >
               <Search className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline text-neutral-400 dark:text-neutral-500">Search</span>
-              <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 shadow-2xs">
+              <span className="hidden xl:inline">Search</span>
+              <kbd className="hidden sm:inline-block px-1 py-0.5 text-[10px] font-mono rounded bg-white dark:bg-black border border-[#D9D9D9] dark:border-[#262626]">
                 ⌘K
               </kbd>
             </button>
 
-            {/* Dark/Light Theme Switcher */}
             <ThemeToggle />
 
-            {/* CTA Button */}
             <Link
-              to="/resources"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full bg-[#F05138] hover:bg-[#d9422b] text-white shadow-xs hover:shadow-md hover:shadow-orange-500/20 active:scale-95 transition-all duration-150 cursor-pointer"
+              to="/contact"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-semibold rounded-md bg-black dark:bg-white text-white dark:text-black hover:bg-[#222222] dark:hover:bg-[#E5E5E5] transition-colors cursor-pointer"
             >
-              <span>Explore Resources</span>
+              <span>Join the Community</span>
               <ArrowRight className="w-3 h-3" />
             </Link>
 
-            {/* Mobile Hamburger Toggle */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(prev => !prev)}
               aria-label="Toggle navigation menu"
-              className="md:hidden p-2 rounded-lg text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 focus:outline-none cursor-pointer"
+              aria-expanded={mobileMenuOpen}
+              className="lg:hidden p-2 rounded-md text-[#333333] dark:text-[#D4D4D4] hover:bg-[#F0F0F0] dark:hover:bg-[#161616] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F05138] cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -134,18 +123,18 @@ export const Navbar: React.FC = () => {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-b border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#09090b]/95 backdrop-blur-xl px-4 pt-2 pb-6 space-y-1 animate-in slide-in-from-top-2 duration-150">
-            <div className="grid grid-cols-2 gap-1.5 py-2">
+          <div className="lg:hidden border-t border-[#D9D9D9] dark:border-[#262626] bg-white dark:bg-black px-4 pt-3 pb-6 space-y-3">
+            <div className="grid grid-cols-2 gap-1.5">
               {MAIN_NAV_ITEMS.map(item => {
                 const isActive = location.pathname === item.href
                 return (
                   <Link
                     key={item.href}
                     to={item.href}
-                    className={`px-3 py-2 rounded-xl text-xs font-medium transition-colors ${
+                    className={`px-3 py-2.5 rounded-md font-mono text-xs transition-colors border ${
                       isActive
-                        ? 'bg-orange-500/10 text-[#F05138] font-semibold'
-                        : 'text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800'
+                        ? 'bg-[#F0F0F0] dark:bg-[#161616] border-black dark:border-white text-black dark:text-white font-semibold'
+                        : 'border-transparent text-[#333333] dark:text-[#D4D4D4] hover:bg-[#F7F7F7] dark:hover:bg-[#111111]'
                     }`}
                   >
                     {item.title}
@@ -154,12 +143,12 @@ export const Navbar: React.FC = () => {
               })}
             </div>
 
-            <div className="pt-3 border-t border-neutral-100 dark:border-neutral-800/80 flex flex-col gap-2">
+            <div className="pt-3 border-t border-[#D9D9D9] dark:border-[#262626]">
               <Link
-                to="/resources"
-                className="w-full py-2.5 px-4 rounded-xl text-center text-xs font-semibold bg-[#F05138] text-white flex items-center justify-center gap-1.5"
+                to="/contact"
+                className="w-full py-2.5 px-4 rounded-md text-center font-mono text-xs font-semibold bg-black dark:bg-white text-white dark:text-black flex items-center justify-center gap-1.5"
               >
-                <span>Explore Resources</span>
+                <span>Join the Community</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -167,7 +156,6 @@ export const Navbar: React.FC = () => {
         )}
       </header>
 
-      {/* Global Command Search Dialog */}
       <CommandPalette
         isOpen={commandPaletteOpen}
         onClose={() => setCommandPaletteOpen(false)}
