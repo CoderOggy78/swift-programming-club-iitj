@@ -84,8 +84,9 @@ export const VOLUNTEERS_DATA: TeamMember[] = [
     id: 'aditi-gore',
     name: 'Aditi Gore',
     role: 'Volunteer',
-    department: 'Swift Developer Group',
+    department: 'IIT Jodhpur · 2nd Year',
     skills: ['Community Support', 'Events'],
+    linkedinUrl: 'https://www.linkedin.com/in/aditi-gore-b8a0a5364/',
   },
   {
     id: 'shravan-santosh-shidruk',

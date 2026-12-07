@@ -17,7 +17,7 @@ const CompactMemberCard: React.FC<{ member: TeamMember }> = ({ member }) => {
       <div className="p-6 space-y-4">
         <div className="flex items-center gap-4">
           {member.image ? (
-            <div className="w-12 h-12 rounded-md overflow-hidden border border-[#D9D9D9] dark:border-[#262626] shrink-0 bg-[#F7F7F7] dark:bg-black">
+            <div className="w-16 h-16 rounded-lg overflow-hidden border border-[#D9D9D9] dark:border-[#262626] shrink-0 bg-[#F7F7F7] dark:bg-black">
               <img
                 src={member.image}
                 alt={member.name}
@@ -26,7 +26,7 @@ const CompactMemberCard: React.FC<{ member: TeamMember }> = ({ member }) => {
               />
             </div>
           ) : (
-            <div className="w-12 h-12 rounded-md border border-[#D9D9D9] dark:border-[#262626] bg-[#F7F7F7] dark:bg-black flex items-center justify-center shrink-0 font-mono text-xs font-semibold text-black dark:text-white">
+            <div className="w-16 h-16 rounded-lg border border-[#D9D9D9] dark:border-[#262626] bg-[#F7F7F7] dark:bg-black flex items-center justify-center shrink-0 font-mono text-sm font-semibold text-black dark:text-white">
               {getInitials(member.name)}
             </div>
           )}
