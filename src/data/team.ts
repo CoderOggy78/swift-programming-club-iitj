@@ -1,5 +1,10 @@
 import vishwanathImg from '@/assets/team/vishwanath.jpg'
 import rahulImg from '@/assets/team/rahul.png'
+import lipikaImg from '@/assets/team/lipika.jpg'
+import aditiImg from '@/assets/team/aditi.jpg'
+import ishitaImg from '@/assets/team/ishita.jpg'
+import saisiddiImg from '@/assets/team/saisiddi.jpg'
+import shravanImg from '@/assets/team/shravan.jpg'
 
 export interface TeamMember {
   id: string
@@ -48,6 +53,7 @@ export const CORE_TEAM_DATA: TeamMember[] = [
     role: 'Core Team',
     department: 'IIT Jodhpur · 2nd Year',
     skills: ['UI/UX Design', 'Content Creation', 'Event Coordination'],
+    image: lipikaImg,
     linkedinUrl: 'https://www.linkedin.com/in/lipikaparida3',
   },
   {
@@ -86,6 +92,7 @@ export const VOLUNTEERS_DATA: TeamMember[] = [
     role: 'Volunteer',
     department: 'IIT Jodhpur · 2nd Year',
     skills: ['Community Support', 'Events'],
+    image: aditiImg,
     linkedinUrl: 'https://www.linkedin.com/in/aditi-gore-b8a0a5364/',
   },
   {
@@ -94,6 +101,7 @@ export const VOLUNTEERS_DATA: TeamMember[] = [
     role: 'Volunteer',
     department: '4th Year',
     skills: ['Technical Workshops', 'Event Coordination', 'Community Outreach'],
+    image: shravanImg,
     linkedinUrl: 'https://www.linkedin.com/in/shravanshidruk',
   },
   {
@@ -102,6 +110,7 @@ export const VOLUNTEERS_DATA: TeamMember[] = [
     role: 'Volunteer',
     department: '2nd Year',
     skills: ['Technical Workshops', 'UI/UX Design', 'Event Logistics'],
+    image: saisiddiImg,
     linkedinUrl: 'https://www.linkedin.com/in/saisiddi-kalmadi-172672382/',
   },
   {
@@ -118,6 +127,7 @@ export const VOLUNTEERS_DATA: TeamMember[] = [
     role: 'Volunteer',
     department: '2nd Year',
     skills: ['Technical Workshops', 'UI/UX Design'],
+    image: ishitaImg,
     linkedinUrl: 'https://www.linkedin.com/in/ishita-mukhopadhyay',
   },
 ]
